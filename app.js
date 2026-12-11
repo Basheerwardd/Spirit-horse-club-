@@ -18,7 +18,7 @@ $('#trailForm').addEventListener('submit',async e=>{e.preventDefault();const f=n
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('#loginBtn').onclick=async()=>{const msg=$('#adminMessage');if(!supabase){msg.textContent='Supabase is not connected yet. Follow SETUP.md to enable secure admin access.';return}const {data,error}=await supabase.auth.signInWithPassword({email:$('#adminEmail').value,password:$('#adminPassword').value});if(error){msg.textContent=error.message;return}session=data.session;$('#adminLogin').hidden=true;$('#adminPanel').hidden=false;const {data:rows,error:err}=await supabase.from('bookings').select('*').order('created_at',{ascending:false});if(err){msg.textContent=err.message;return}renderLocalBookings(rows)};
 $('#logoutBtn').onclick=async()=>{if(supabase)await supabase.auth.signOut();session=null;$('#adminPanel').hidden=true;$('#adminLogin').hidden=false};
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.section,.trail-section,.route-explorer,.contact').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.hero-content,.section,.trail-section,.route-explorer,.contact').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
 setLang('en');initSupabase();
 
 
@@ -37,13 +37,24 @@ $('#basicTrailOption').addEventListener('click',()=>{
 });
 
 
-/* Loading, scroll feedback and mobile booking shortcut */
+
+/* Reliable branded opening animation */
 const loader=document.getElementById('siteLoader');
-const finishLoading=()=>{if(loader){loader.classList.add('is-done');window.setTimeout(()=>loader.remove(),750)}};
-window.addEventListener('load',finishLoading,{once:true});
-window.setTimeout(finishLoading,2400);
 const progress=document.getElementById('scrollProgress');
 const mobileBook=document.querySelector('.mobile-book-bar');
+const loaderStarted=Date.now();
+let loaderFinished=false;
+function finishLoading(){
+ if(loaderFinished)return;
+ loaderFinished=true;
+ const wait=Math.max(0,1900-(Date.now()-loaderStarted));
+ window.setTimeout(()=>{
+  if(loader){loader.classList.add('is-done');window.setTimeout(()=>loader.remove(),750)}
+ },wait);
+}
+window.addEventListener('load',finishLoading,{once:true});
+window.setTimeout(finishLoading,4500);
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)finishLoading();
 let scrollTick=false;
 function updateScrollUI(){
  const max=document.documentElement.scrollHeight-window.innerHeight;
