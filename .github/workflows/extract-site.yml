@@ -1,0 +1,28 @@
+name: Extract website files
+on:
+  push:
+    branches: [main]
+    paths:
+      - "spirit-horse-club.zip"
+      - ".github/workflows/extract-site.yml"
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extract site into repository root
+        run: |
+          if [ -f spirit-horse-club.zip ]; then
+            unzip -o spirit-horse-club.zip
+            cp -R spirit-horse-club/. .
+            rm -rf spirit-horse-club spirit-horse-club.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Extract Spirit Horse Club website files"
+            git push
+          fi
