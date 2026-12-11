@@ -90,7 +90,7 @@
 /* Premium motion, mobile polish and accessibility */
 :root{scroll-behavior:smooth}
 ::selection{background:var(--gold);color:var(--navy)}
-.scroll-progress{position:fixed;z-index:50;top:0;left:0;width:0;height:2px;background:var(--gold);box-shadow:0 0 10px #c7a97888}
+.scroll-progress{position:fixed;z-index:1001;top:0;left:0;width:0;height:4px;background:var(--gold);box-shadow:0 0 10px #c7a97888}
 .site-loader{position:fixed;z-index:1000;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0d1b2b;color:#f3f0e9;transition:opacity .65s ease,visibility .65s ease}
 .site-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
 .loader-mark{width:68px;height:68px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:26px var(--serif);animation:loaderBreathe 1.8s ease-in-out infinite}
@@ -172,3 +172,5 @@
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal{opacity:1;transform:none}
 }
+
+.hero-content.reveal{opacity:1;transform:none}.hero-content.reveal.visible{animation:heroEntrance 1s cubic-bezier(.2,.7,.2,1) both}.site-loader{display:flex!important;opacity:1;visibility:visible}.site-loader.is-done{opacity:0;visibility:hidden}.scroll-progress{pointer-events:none}
