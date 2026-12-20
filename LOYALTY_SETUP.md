@@ -9,15 +9,14 @@
 
 ## Required Supabase dashboard setup
 
-### 1. Enable customer phone OTP
-In Supabase Dashboard:
-1. Open Authentication → Sign In / Providers → Phone.
-2. Enable Phone provider.
-3. Configure an SMS provider and its credentials in Supabase (do not put SMS provider secrets in this repository).
-4. Set the allowed OTP rate limits and test with a phone number you control.
-5. In Authentication → URL Configuration, add the deployed website URL to Site URL and the allowed redirect URLs.
+### 1. Enable customer email OTP
+The customer loyalty page now signs in with email and a one-time verification code. No SMS provider or phone-number verification is required.
+1. In Supabase Dashboard, open Authentication → Sign In / Providers → Email.
+2. Make sure Email provider is enabled and email OTP is allowed.
+3. Check Authentication → Email Templates and keep the one-time code template using the `{{ .Token }}` variable.
+4. In Authentication → URL Configuration, add the deployed website URL to Site URL and the allowed redirect URLs.
 
-Until the Phone provider and an SMS provider are configured, customer SMS sign-in will not work.
+Supabase's built-in email sender can be used for initial testing, subject to its sending limits and deliverability restrictions. If usage grows, configure a custom SMTP provider in Supabase. That is optional for testing and may have its own pricing. No SMS provider is needed.
 
 ### 2. Create the owner/staff login
 1. Open Authentication → Users and create an account for the owner/staff member using email and a strong password.
