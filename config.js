@@ -1,5 +1,3 @@
-// Optional free Supabase backend configuration.
-// Create a free project at https://supabase.com and paste your Project URL + anon key here.
-// Never put a service_role key in this public website.
-export const SUPABASE_URL = "";
-export const SUPABASE_ANON_KEY = "";
+// Public browser configuration. Never place Supabase secret/service-role keys here.
+export const SUPABASE_URL = "https://drypygactlwvbierwpiz.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_3UVhdLEksJONt3LDVqCc8w_QMYBbBQh";
